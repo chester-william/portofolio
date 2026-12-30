@@ -144,11 +144,14 @@ document.addEventListener("DOMContentLoaded", () => {
        2. SPINNER LOADING
        ========================================= */
     const spinner = document.getElementById("spinner");
-    window.addEventListener("load", () => {
+    const hideSpinner = () => {
         if (spinner) {
-            setTimeout(() => spinner.classList.add("hidden"), 250);
+            spinner.classList.add("hidden");
         }
-    });
+    };
+
+    // Langsung sembunyikan saat DOM siap (tidak perlu menunggu gambar/maps)
+    setTimeout(hideSpinner, 250);
 
     /* =========================================
        3. TAHUN OTOMATIS DI FOOTER
