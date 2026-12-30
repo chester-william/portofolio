@@ -1,430 +1,459 @@
-/********** Template CSS **********/
-:root {
-    --primary: #0a66c2;
-    --secondary: #FFC448;
-    --light: #FAFAFB;
-    --dark: #12141D;
-}
+document.addEventListener("DOMContentLoaded", () => {
+    "use strict";
 
-.back-to-top {
-    position: fixed;
-    display: none;
-    right: 45px;
-    bottom: 45px;
-    z-index: 99;
-}
+    /* =========================================
+       1. KAMUS BAHASA (EN & ID)
+       Ubah teks terjemahan di sini
+       ========================================= */
+    const translations = {
+        en: {
+            nav_home: "Home",
+            nav_about: "About",
+            nav_skills: "Skills",
+            nav_services: "Services",
+            nav_contact: "Contact",
 
-.my-6 {
-    margin-top: 6rem;
-    margin-bottom: 6rem;
-}
+            hero_greeting: "I'm",
+            hero_cv: "Download CV",
+            hero_video: "Play Video",
 
-.py-6 {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
-}
+            modal_title: "YouTube Video",
 
+            about_years: "Years",
+            about_heading: "Of working experience as an IT Network and Basic Security",
+            about_desc: "Hello! I’m Chester William, currently working as a Technology Analyst at Caterpillar Indonesia, part of Trakindo Utama, supporting production operations at PT Freeport Indonesia in Tembagapura. My current role focuses on data flow analysis, network flow optimization, and MineGem controller maintenance support for the mining industry. As someone who likes technology in the field of Computer Networks and Network Security, I am highly dedicated and always eager to learn more about this technology.",
+            about_point1: "Network Technical",
+            about_point2: "Network Analyst",
+            about_point3: "Basic Security Network",
+            about_point4: "Basic Network Automation",
 
-/*** Spinner ***/
-#spinner {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .5s ease-out, visibility 0s linear .5s;
-    z-index: 99999;
-}
+            stat_exp_title: "Network Technician",
+            stat_exp_desc: "4 Years of Work Experience in the Field of Computer Networks.",
+            stat_proj_title: "Projects Completed",
+            stat_proj_desc: "Completed several field projects in the field of Computer Networks.",
 
-#spinner.show {
-    transition: opacity .5s ease-out, visibility 0s linear 0s;
-    visibility: visible;
-    opacity: 1;
-}
+            skill_title: "Skills & Experience",
+            skill_desc: "I have several skills, especially in network engineering, network design, network automation, and network security, backed by 4 years of hands-on experience in computer networks.",
+            skill_sub: "My Skills",
 
+            tab_experience: "Experience",
+            tab_education: "Education",
+            exp1_date: "2025 - Now",
+            edu1_title: "Bachelor of Computer Science (S.Kom)",
+            edu2_title: "Vocational School - Computer Networking",
 
-/*** Button ***/
-.btn {
-    font-weight: 500;
-    transition: .5s;
-}
+            service_title: "My Services",
+            service_cta: "Hire Me",
+            label_level: "Level:",
+            level_medium: "Medium",
+            level_basic: "Basic",
 
-.btn.btn-primary,
-.btn.btn-secondary {
-    color: #FFFFFF;
-}
+            srv1_title: "Network Design",
+            srv1_desc: "Design and implementation of Computer Networks, using GNS3 simulation applications, Cisco Packet Tracer, etc.",
+            srv2_title: "Network Technical",
+            srv2_desc: "Carrying out implementation and installation, as well as troubleshooting computer networks.",
+            srv3_title: "Network Automation",
+            srv3_desc: "Create computer network settings based on needs, using Python automation and basic scripts.",
+            srv4_title: "Network Security Analyst",
+            srv4_desc: "Analyzing Computer Network Traffic, using Wireshark, Moloch, and Elastic Logstash Kibana (ELK) tools.",
 
-.btn-square {
-    width: 38px;
-    height: 38px;
-}
+            contact_title: "Let's Contact Me!",
+            contact_cta: "Say Hello",
+            contact_addr_label: "My Address:",
+            contact_phone_label: "Call me:",
+            contact_mail_label: "Mail me:",
+            contact_follow_label: "Follow me:",
+            contact_form_desc: "Please enter any message you wish to send, which will be automatically sent to: chesterwilliam02@gmail.com.",
 
-.btn-sm-square {
-    width: 32px;
-    height: 32px;
-}
+            form_name: "Your Name",
+            form_email: "Your Email",
+            form_message: "Leave a message here",
+            form_submit: "Send Message",
 
-.btn-lg-square {
-    width: 48px;
-    height: 48px;
-}
+            footer_rights: "All rights reserved."
+        },
+        id: {
+            nav_home: "Beranda",
+            nav_about: "Tentang",
+            nav_skills: "Keahlian",
+            nav_services: "Layanan",
+            nav_contact: "Kontak",
 
-.btn-square,
-.btn-sm-square,
-.btn-lg-square {
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: normal;
-}
+            hero_greeting: "Saya",
+            hero_cv: "Unduh CV",
+            hero_video: "Putar Video",
 
+            modal_title: "Video YouTube",
 
-/*** Navbar ***/
-.navbar.fixed-top {
-    display: none;
-    transition: .5s;
-}
+            about_years: "Tahun",
+            about_heading: "Pengalaman kerja di bidang Jaringan IT dan Keamanan Dasar",
+            about_desc: "Halo! Saya Chester William, saat ini bekerja sebagai Technology Analyst di Caterpillar Indonesia, bagian dari Trakindo Utama, yang mendukung operasional produksi di PT Freeport Indonesia, Tembagapura. Peran saya berfokus pada analisis aliran data, optimasi jaringan, dan dukungan pemeliharaan kontroler MineGem untuk industri pertambangan. Sebagai seseorang yang menyukai teknologi Jaringan Komputer dan Keamanan Jaringan, saya sangat berdedikasi dan selalu ingin terus belajar.",
+            about_point1: "Teknisi Jaringan",
+            about_point2: "Analis Jaringan",
+            about_point3: "Keamanan Jaringan Dasar",
+            about_point4: "Otomasi Jaringan Dasar",
 
-.navbar .navbar-nav .nav-link {
-    padding: 20px 15px;
-    color: var(--dark);
-    font-size: 18px;
-    font-weight: 600;
-    outline: none;
-}
+            stat_exp_title: "Teknisi Jaringan",
+            stat_exp_desc: "4 Tahun pengalaman kerja di bidang Jaringan Komputer.",
+            stat_proj_title: "Proyek Selesai",
+            stat_proj_desc: "Menyelesaikan beberapa proyek lapangan di bidang Jaringan Komputer.",
 
-.navbar .navbar-nav .nav-link:hover,
-.navbar .navbar-nav .nav-link.active {
-    color: var(--primary);
-}
+            skill_title: "Keahlian & Pengalaman",
+            skill_desc: "Saya memiliki berbagai keahlian, terutama di bidang rekayasa jaringan, desain jaringan, otomasi jaringan, dan keamanan jaringan, didukung pengalaman langsung selama 4 tahun di bidang jaringan komputer.",
+            skill_sub: "Keahlian Saya",
 
-@media (max-width: 991.98px) {
-    .navbar .navbar-nav .nav-link  {
-        padding: 10px 0;
-    }
-}
+            tab_experience: "Pengalaman",
+            tab_education: "Pendidikan",
+            exp1_date: "2025 - Sekarang",
+            edu1_title: "Sarjana Ilmu Komputer (S.Kom)",
+            edu2_title: "SMK - Teknik Komputer dan Jaringan",
 
+            service_title: "Layanan Saya",
+            service_cta: "Hubungi Saya",
+            label_level: "Tingkat:",
+            level_medium: "Menengah",
+            level_basic: "Dasar",
 
-/*** Header ***/
-#home {
-    margin-bottom: 6rem;
-    background: url(../img/bg-header.png) left top no-repeat;
-}
+            srv1_title: "Desain Jaringan",
+            srv1_desc: "Merancang dan mengimplementasikan Jaringan Komputer menggunakan aplikasi simulasi GNS3, Cisco Packet Tracer, dan lainnya.",
+            srv2_title: "Teknisi Jaringan",
+            srv2_desc: "Melakukan implementasi, instalasi, serta troubleshooting pada jaringan komputer.",
+            srv3_title: "Otomasi Jaringan",
+            srv3_desc: "Membuat konfigurasi jaringan komputer sesuai kebutuhan menggunakan otomasi Python dan skrip dasar.",
+            srv4_title: "Analis Keamanan Jaringan",
+            srv4_desc: "Menganalisis lalu lintas Jaringan Komputer menggunakan Wireshark, Moloch, dan Elastic Logstash Kibana (ELK).",
 
-.typed-cursor {
-    font-size: 30px;
-    color: var(--dark);
-}
+            contact_title: "Mari Hubungi Saya!",
+            contact_cta: "Sapa Saya",
+            contact_addr_label: "Alamat Saya:",
+            contact_phone_label: "Telepon:",
+            contact_mail_label: "Email:",
+            contact_follow_label: "Ikuti saya:",
+            contact_form_desc: "Silakan masukkan pesan yang ingin dikirim, pesan akan otomatis diteruskan ke: chesterwilliam02@gmail.com.",
 
-.btn-play {
-    position: relative;
-    display: block;
-    box-sizing: content-box;
-    width: 16px;
-    height: 26px;
-    border-radius: 100%;
-    border: none;
-    outline: none !important;
-    padding: 18px 20px 20px 28px;
-    background: var(--primary);
-}
+            form_name: "Nama Anda",
+            form_email: "Email Anda",
+            form_message: "Tulis pesan di sini",
+            form_submit: "Kirim Pesan",
 
-.btn-play:before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    left: 50%;
-    top: 50%;
-    transform: translateX(-50%) translateY(-50%);
-    display: block;
-    width: 60px;
-    height: 60px;
-    background: var(--primary);
-    border-radius: 100%;
-    animation: pulse-border 1500ms ease-out infinite;
-}
+            footer_rights: "Hak cipta dilindungi."
+        }
+    };
 
-.btn-play:after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    left: 50%;
-    top: 50%;
-    transform: translateX(-50%) translateY(-50%);
-    display: block;
-    width: 60px;
-    height: 60px;
-    background: #FFFFFF;
-    border-radius: 100%;
-    transition: all 200ms;
-}
+    /* =========================================
+       2. SPINNER LOADING
+       ========================================= */
+    const spinner = document.getElementById("spinner");
+    window.addEventListener("load", () => {
+        if (spinner) {
+            setTimeout(() => spinner.classList.add("hidden"), 250);
+        }
+    });
 
-.btn-play span {
-    display: block;
-    position: relative;
-    z-index: 3;
-    width: 0;
-    height: 0;
-    left: -1px;
-    border-left: 16px solid var(--primary);
-    border-top: 11px solid transparent;
-    border-bottom: 11px solid transparent;
-}
-
-@keyframes pulse-border {
-    0% {
-        transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1);
-        opacity: 1;
+    /* =========================================
+       3. TAHUN OTOMATIS DI FOOTER
+       ========================================= */
+    const yearEl = document.getElementById("currentYear");
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
     }
 
-    100% {
-        transform: translateX(-50%) translateY(-50%) translateZ(0) scale(2);
-        opacity: 0;
+    /* =========================================
+       4. SWITCH TEMA (LIGHT / DARK MODE)
+       Default: Light Mode
+       ========================================= */
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const rootHtml = document.documentElement;
+
+    const applyTheme = (theme) => {
+        rootHtml.setAttribute("data-theme", theme);
+        localStorage.setItem("portfolio_theme", theme);
+        if (themeIcon) {
+            themeIcon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+        }
+    };
+
+    const savedTheme = localStorage.getItem("portfolio_theme") || "light";
+    applyTheme(savedTheme);
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            const currentTheme = rootHtml.getAttribute("data-theme");
+            applyTheme(currentTheme === "dark" ? "light" : "dark");
+        });
     }
-}
 
-.modal-video .modal-dialog {
-    position: relative;
-    max-width: 800px;
-    margin: 60px auto 0 auto;
-}
+    /* =========================================
+       5. SWITCH BAHASA (EN / ID)
+       Default: English (en)
+       ========================================= */
+    const langToggle = document.getElementById("langToggle");
+    const langLabel = document.getElementById("langLabel");
 
-.modal-video .modal-body {
-    position: relative;
-    padding: 0px;
-}
+    const applyLanguage = (lang) => {
+        const dict = translations[lang] || translations.en;
+        rootHtml.setAttribute("lang", lang);
+        localStorage.setItem("portfolio_lang", lang);
 
-.modal-video .close {
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    right: 0px;
-    top: -30px;
-    z-index: 999;
-    font-size: 30px;
-    font-weight: normal;
-    color: #FFFFFF;
-    background: #000000;
-    opacity: 1;
-}
+        // Tombol menampilkan bahasa tujuan berikutnya
+        if (langLabel) {
+            langLabel.textContent = lang === "en" ? "ID" : "EN";
+        }
 
+        // Ganti teks elemen yang memiliki data-i18n
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const key = el.getAttribute("data-i18n");
+            if (dict[key]) {
+                el.textContent = dict[key];
+            }
+        });
 
-/*** About ***/
-#about .years .display-1 {
-    font-size: 10rem;
-    line-height: 9rem;
-}
+        // Ganti placeholder input form
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+            const key = el.getAttribute("data-i18n-placeholder");
+            if (dict[key]) {
+                el.setAttribute("placeholder", dict[key]);
+            }
+        });
+    };
 
-#about .years h5 {
-    letter-spacing: 30px;
-    margin-right: -30px;
-}
+    const savedLang = localStorage.getItem("portfolio_lang") || "en";
+    applyLanguage(savedLang);
 
+    if (langToggle) {
+        langToggle.addEventListener("click", () => {
+            const currentLang = rootHtml.getAttribute("lang");
+            applyLanguage(currentLang === "en" ? "id" : "en");
+        });
+    }
 
-/*** Skills ***/
-#skill .progress {
-    height: 5px;
-    border-radius: 5px;
-}
+    /* =========================================
+       6. MENU HAMBURGER (MOBILE)
+       ========================================= */
+    const hamburgerBtn = document.getElementById("hamburgerBtn");
+    const navMenu = document.getElementById("navMenu");
+    const navLinks = document.querySelectorAll(".nav-link");
 
-#skill .progress .progress-bar {
-    width: 0px;
-    border-radius: 5px;
-    transition: 3s;
-}
+    if (hamburgerBtn && navMenu) {
+        hamburgerBtn.addEventListener("click", () => {
+            navMenu.classList.toggle("open");
+            const icon = hamburgerBtn.querySelector("i");
+            if (icon) {
+                icon.className = navMenu.classList.contains("open")
+                    ? "fa-solid fa-xmark"
+                    : "fa-solid fa-bars";
+            }
+        });
 
-#skill .nav-pills .nav-link {
-    color: var(--dark);
-}
+        // Tutup menu otomatis setelah link diklik
+        navLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                navMenu.classList.remove("open");
+                const icon = hamburgerBtn.querySelector("i");
+                if (icon) icon.className = "fa-solid fa-bars";
+            });
+        });
+    }
 
-#skill .nav-pills .nav-link.active {
-    color: #FFFFFF;
-}
+    /* =========================================
+       7. SCROLL SPY (INDIKATOR MENU AKTIF)
+       ========================================= */
+    const sections = document.querySelectorAll("section[id]");
 
-#skill .tab-content hr {
-    width: 30px;
-}
+    const updateActiveMenu = () => {
+        const scrollPos = window.scrollY + 120;
 
+        sections.forEach((section) => {
+            const top = section.offsetTop;
+            const height = section.offsetHeight;
+            const id = section.getAttribute("id");
 
-/*** Service ***/
-.service-item .bg-icon {
-    width: 100px;
-    height: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: url(../img/bg-icon.png) center center no-repeat;
-    background-size: cover;
-}
+            if (scrollPos >= top && scrollPos < top + height) {
+                navLinks.forEach((link) => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href") === `#${id}`) {
+                        link.classList.add("active");
+                    }
+                });
+            }
+        });
+    };
 
+    window.addEventListener("scroll", updateActiveMenu);
+    updateActiveMenu();
 
-/*** Project Portfolio ***/
-#portfolio-flters li {
-    display: inline-block;
-    font-weight: 500;
-    color: var(--dark);
-    cursor: pointer;
-    transition: .5s;
-    border-bottom: 2px solid transparent;
-}
+    /* =========================================
+       8. TYPING EFFECT (HERO)
+       ========================================= */
+    const typedOutput = document.getElementById("typedOutput");
+    const roles = ["Network Engineer", "IT Infrastructure", "IT Mining"];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
 
-#portfolio-flters li:hover,
-#portfolio-flters li.active {
-    color: var(--primary);
-    border-color: var(--primary);
-}
+    const runTyping = () => {
+        if (!typedOutput) return;
+        const currentWord = roles[roleIndex];
 
-.portfolio-img {
-    position: relative;
-}
+        if (!isDeleting) {
+            typedOutput.textContent = currentWord.substring(0, charIndex + 1);
+            charIndex++;
+            if (charIndex === currentWord.length) {
+                isDeleting = true;
+                setTimeout(runTyping, 1600);
+                return;
+            }
+        } else {
+            typedOutput.textContent = currentWord.substring(0, charIndex - 1);
+            charIndex--;
+            if (charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+            }
+        }
+        setTimeout(runTyping, isDeleting ? 50 : 95);
+    };
+    runTyping();
 
-.portfolio-btn {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    background: rgba(98, 68, 197, .9);
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-    padding: 30px;
-    padding-bottom: 100px !important;
-    opacity: 0;
-    transition: .5s;
-}
+    /* =========================================
+       9. MODAL VIDEO YOUTUBE
+       ========================================= */
+    const openVideoBtn = document.getElementById("openVideoBtn");
+    const closeVideoBtn = document.getElementById("closeVideoBtn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const videoModal = document.getElementById("videoModal");
+    const videoFrame = document.getElementById("videoFrame");
 
-.portfolio-item:hover .portfolio-btn {
-    opacity: 1;
-    padding-bottom: 30px !important;
-}
+    const openModal = () => {
+        if (!videoModal || !videoFrame || !openVideoBtn) return;
+        const src = openVideoBtn.getAttribute("data-src");
+        const separator = src.includes("?") ? "&" : "?";
+        videoFrame.src = `${src}${separator}autoplay=1&modestbranding=1&rel=0`;
+        videoModal.classList.add("open");
+        videoModal.setAttribute("aria-hidden", "false");
+    };
 
+    const closeModal = () => {
+        if (!videoModal || !videoFrame) return;
+        videoModal.classList.remove("open");
+        videoModal.setAttribute("aria-hidden", "true");
+        videoFrame.src = ""; // Menghentikan pemutaran video
+    };
 
-/*** Team ***/
-.team-item img {
-    transition: .5s;
-}
+    if (openVideoBtn) openVideoBtn.addEventListener("click", openModal);
+    if (closeVideoBtn) closeVideoBtn.addEventListener("click", closeModal);
+    if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && videoModal?.classList.contains("open")) {
+            closeModal();
+        }
+    });
 
-.team-item:hover img {
-    opacity: .7;
-}
+    /* =========================================
+       10. TABS EXPERIENCE & EDUCATION
+       ========================================= */
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
 
-.team-item .team-text {
-    position: absolute;
-    left: 0;
-    right: 60px;
-    bottom: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    opacity: 0;
-    transition: .5s;
-}
+    tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-tab");
 
-.team-item:hover .team-text {
-    right: 30px;
-    opacity: 1;
-}
+            tabBtns.forEach((b) => b.classList.remove("active"));
+            tabPanels.forEach((p) => p.classList.remove("active"));
 
-.team-item .team-text div {
-    transition: .5s;
-}
+            btn.classList.add("active");
+            const targetPanel = document.getElementById(targetId);
+            if (targetPanel) targetPanel.classList.add("active");
+        });
+    });
 
-.team-item:hover .team-text div {
-    margin-left: 30px;
-}
+    /* =========================================
+       11. ANIMASI SCROLL REVEAL, PROGRESS BAR & COUNTER
+       ========================================= */
+    const revealEls = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
 
+    revealEls.forEach((el) => revealObserver.observe(el));
 
-/*** Testimonial ***/
-.testimonial-left,
-.testimonial-right {
-    position: relative;
-}
+    // Progress Bar Skill
+    const skillSection = document.getElementById("skill");
+    const progressBars = document.querySelectorAll(".progress-bar");
+    let skillsAnimated = false;
 
-.testimonial-left img,
-.testimonial-right img {
-    position: absolute;
-    padding: 5px;
-    border: 1px solid var(--secondary);
-    border-radius: 70px;
-}
+    if (skillSection && progressBars.length > 0) {
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && !skillsAnimated) {
+                    progressBars.forEach((bar) => {
+                        const targetWidth = bar.getAttribute("data-width");
+                        bar.style.width = targetWidth;
+                    });
+                    skillsAnimated = true;
+                }
+            });
+        }, { threshold: 0.25 });
 
-.testimonial-left img:nth-child(1),
-.testimonial-right img:nth-child(3) {
-    width: 70px;
-    height: 70px;
-    top: 10%;
-    left: 50%;
-    transform: translateX(-50%);
-}
+        skillObserver.observe(skillSection);
+    }
 
-.testimonial-left img:nth-child(2),
-.testimonial-right img:nth-child(2) {
-    width: 60px;
-    height: 60px;
-    top: 50%;
-    left: 10%;
-    transform: translateY(-50%);
-}
+    // Counter Up Angka Statistik
+    const statNumbers = document.querySelectorAll(".stat-number");
+    const animateCounter = (el) => {
+        const target = parseInt(el.getAttribute("data-target"), 10);
+        if (isNaN(target)) return;
+        let current = 0;
+        const stepTime = 200;
 
-.testimonial-left img:nth-child(3),
-.testimonial-right img:nth-child(1) {
-    width: 50px;
-    height: 50px;
-    bottom: 10%;
-    right: 10%;
-}
+        const timer = setInterval(() => {
+            current += 1;
+            el.textContent = current;
+            if (current >= target) {
+                el.textContent = target;
+                clearInterval(timer);
+            }
+        }, stepTime);
+    };
 
-.testimonial-carousel .owl-item img {
-    width: 120px;
-    height: 120px;
-}
+    const aboutSection = document.getElementById("about");
+    let counterAnimated = false;
 
-.testimonial-carousel .testimonial-icon {
-    position: absolute;
-    width: 40px;
-    height: 40px;
-    left: 50%;
-    bottom: -15px;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #FFFFFF;
-    border: 1px solid var(--secondary);
-    border-radius: 60px;
-}
+    if (aboutSection && statNumbers.length > 0) {
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting && !counterAnimated) {
+                    statNumbers.forEach((num) => animateCounter(num));
+                    counterAnimated = true;
+                }
+            });
+        }, { threshold: 0.25 });
 
-.testimonial-carousel .owl-dots {
-    height: 40px;
-    margin-top: 25px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+        counterObserver.observe(aboutSection);
+    }
 
-.testimonial-carousel .owl-dot {
-    position: relative;
-    display: inline-block;
-    margin: 0 5px;
-    width: 30px;
-    height: 30px;
-    background: #FFFFFF;
-    border: 2px solid var(--secondary);
-    border-radius: 30px;
-    transition: .5s;
-}
+    /* =========================================
+       12. TOMBOL BACK TO TOP
+       ========================================= */
+    const backToTop = document.getElementById("backToTop");
+    if (backToTop) {
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add("show");
+            } else {
+                backToTop.classList.remove("show");
+            }
+        });
 
-.testimonial-carousel .owl-dot::after {
-    position: absolute;
-    content: "";
-    width: 16px;
-    height: 16px;
-    top: 5px;
-    left: 5px;
-    border-radius: 16px;
-    background: var(--secondary);
-    transition: .5s;
-}
-
-.testimonial-carousel .owl-dot.active::after {
-    background: var(--primary);
-}
+        backToTop.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
+});
